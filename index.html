@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tapón para agujeros en ACM</title>
+<meta name="claude:search" content="Configurador paramétrico de un tapón impreso en 3D para tapar agujeros hechos por error en paneles de ACM de 3, 4 o 5 mm. Se elige el diámetro del agujero, la sombrilla de la cabeza, la holgura, cabeza plana o redonda y sujeción por trabe a presión o por pasador. Muestra una vista previa 3D montada en el panel o lista para imprimir y descarga el STL.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--mut:light-dark(#5b6673,#9aa6b2);--line:light-dark(#dfe3e8,#2a323b);--field:light-dark(#f4f6f8,#182029);--yel:#ffd84a;--warn:light-dark(#8a4b00,#ffc27a);--warnbg:light-dark(#fff4e0,#2b2112)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2{margin:0;line-height:1.05}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #2f7cf6;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{max-width:1240px;margin:0 auto;padding:22px 16px 8px}
+header h1{font-size:clamp(28px,4.4vw,42px);font-weight:800}
+header p{margin:6px 0 0;color:var(--mut)}
+main{max-width:1240px;margin:0 auto;padding:12px 16px 40px;display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:24px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}#viewcol{order:-1}}
+aside{display:grid;gap:18px;align-content:start}
+.f label,.lab{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
+.f small{display:block;color:var(--mut);font-size:13px;margin-top:5px;line-height:1.35}
+input[type=number]{width:100%;height:46px;padding:0 12px;font-size:17px;border:1px solid var(--line);border-radius:10px;background:var(--field)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{flex:1 1 0;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--field);font-weight:600;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips button{min-width:44px;min-height:36px;border:1px solid var(--line);border-radius:999px;background:transparent;cursor:pointer;font-size:14px}
+.sw{display:flex;gap:8px;flex-wrap:wrap}
+.sw button{width:36px;height:36px;border-radius:50%;border:2px solid var(--line);cursor:pointer}
+.sw button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}
+#dl{width:100%;min-height:52px;border:0;border-radius:12px;background:var(--yel);color:#101418;font-weight:800;font-size:17px;cursor:pointer}
+#msg{font-size:14px;color:var(--mut);min-height:20px;margin-top:6px}
+#warn{display:grid;gap:6px}
+#warn p{margin:0;padding:10px 12px;border-radius:10px;background:var(--warnbg);color:var(--warn);font-size:14px;line-height:1.4}
+</style>
+<header>
+<h1>Tapón para agujeros en ACM</h1>
+<p>Tecno Móvil · para ocultar perforaciones hechas por error en los rótulos</p>
+</header>
+<main>
+<aside>
+<div class="f"><label for="d">Diámetro del agujero (mm)</label>
+<input id="d" type="number" min="3" max="30" step="0.1" inputmode="decimal">
+<div class="chips" id="chips"></div></div>
+
+<div class="f"><span class="lab">Grosor del ACM</span>
+<div class="seg" id="g"><button data-v="3">3 mm</button><button data-v="4">4 mm</button><button data-v="5">5 mm</button></div></div>
+
+<div class="f"><label for="ala">Sombrilla por lado (mm)</label>
+<input id="ala" type="number" min="0.5" max="10" step="0.5" inputmode="decimal">
+<small>Cuánto tapa la cabeza alrededor del agujero. 2 mm tapa bien un agujero astillado.</small></div>
+
+<div class="f"><label for="hol">Holgura del vástago (mm)</label>
+<input id="hol" type="number" min="0" max="1" step="0.05" inputmode="decimal">
+<small>Juego dentro del agujero. 0.1 apretado · 0.2 normal · 0.3 suelto.</small></div>
+
+<div class="f"><span class="lab">Cabeza</span>
+<div class="seg" id="cab"><button data-v="plana">Plana</button><button data-v="redonda">Redonda</button></div></div>
+
+<div class="f"><span class="lab">Sujeción</span>
+<div class="seg" id="suj"><button data-v="trabe">Trabe a presión</button><button data-v="pasador">Pasador</button></div></div>
+
+<div class="f"><label for="n">Cantidad</label>
+<input id="n" type="number" min="1" max="50" step="1" inputmode="numeric"></div>
+
+<div class="f"><span class="lab">Color (solo vista previa)</span>
+<div class="sw" id="col"></div></div>
+
+<div id="warn"></div>
+<div><button id="dl">Descargar STL</button><div id="msg" role="status"></div></div>
+</aside>
+
+<style>
+#viewcol{display:grid;gap:14px;align-content:start}
+.vbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.vbar .seg{width:auto}
+.vbar .seg button{flex:none;padding:0 16px}
+#view{position:relative;height:clamp(320px,56vh,560px);border-radius:16px;background:light-dark(#eef1f4,#182029);overflow:hidden;touch-action:none}
+#view canvas{display:block;width:100%;height:100%}
+#vnote{position:absolute;left:12px;bottom:10px;font-size:13px;color:var(--mut);pointer-events:none}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
+@media(max-width:600px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.figs div{padding:10px 12px 12px;border-bottom:1px solid var(--line)}
+.figs div:first-child{background:var(--yel);color:#101418}
+.figs b{display:block;font-size:clamp(22px,3vw,30px);font-weight:800;line-height:1.1}
+.figs span{font-size:13px}
+#det{margin:0;color:var(--mut);font-size:14px}
+#tips{margin:0;padding-left:20px;display:grid;gap:4px;font-size:15px}
+</style>
+<section id="viewcol">
+<div class="vbar"><h2 style="font-size:20px">Vista previa</h2>
+<div class="seg" id="vista"><button data-v="montado">Montado en el ACM</button><button data-v="imprimir">Para imprimir</button></div></div>
+<div id="view"><div id="vnote">Arrastra para girar · rueda o pellizco para acercar</div></div>
+<div class="figs" id="figs"></div>
+<p id="det"></p>
+<ul id="tips"></ul>
+</section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const PI=Math.PI,cl=(v,a,b)=>Math.min(b,Math.max(a,v)),f1=v=>(Math.round(v*10)/10).toString(),f2=v=>(Math.round(v*100)/100).toString();
+const COLS=['#f4f4f0','#1d1f22','#9aa1a8','#d0202f','#1f5fbf','#f2c200'];
+let S={d:6,g:3,ala:2,hol:0.2,cab:'plana',suj:'trabe',n:4,col:COLS[0],vista:'montado'};
+try{Object.assign(S,JSON.parse(localStorage.getItem('taponACM')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('taponACM',JSON.stringify(S))}catch(e){}};
+
+/* ---------- geometría ---------- */
+function vol(T){let v=0;for(const t of T)v+=t[0]*(t[4]*t[8]-t[5]*t[7])-t[1]*(t[3]*t[8]-t[5]*t[6])+t[2]*(t[3]*t[7]-t[4]*t[6]);return v}
+function fix(T){if(vol(T)<0)for(const t of T)for(let i=0;i<3;i++){const a=t[3+i];t[3+i]=t[6+i];t[6+i]=a}return T}
+function revolve(p,seg=72){
+  const T=[];
+  for(let i=0;i<p.length-1;i++){
+    const[r0,z0]=p[i],[r1,z1]=p[i+1];
+    for(let j=0;j<seg;j++){
+      const a0=j/seg*2*PI,a1=(j+1)/seg*2*PI,c0=Math.cos(a0),s0=Math.sin(a0),c1=Math.cos(a1),s1=Math.sin(a1);
+      const A=[r0*c0,r0*s0,z0],B=[r0*c1,r0*s1,z0],C=[r1*c1,r1*s1,z1],D=[r1*c0,r1*s0,z1];
+      if(r0>1e-9)T.push([...A,...B,...C]);
+      if(r1>1e-9)T.push([...A,...C,...D]);
+    }
+  }
+  return fix(T);
+}
+function area(P){let a=0;for(let i=0;i<P.length;i++){const[x0,y0]=P[i],[x1,y1]=P[(i+1)%P.length];a+=x0*y1-x1*y0}return a/2}
+function loft(R){
+  const n=R[0].p.length,T=[];
+  if(area(R[0].p)<0)R=R.map(r=>({z:r.z,p:r.p.slice().reverse()}));
+  for(let k=0;k<R.length-1;k++){
+    const A=R[k],B=R[k+1];
+    for(let i=0;i<n;i++){
+      const j=(i+1)%n,a0=[...A.p[i],A.z],b0=[...A.p[j],A.z],a1=[...B.p[i],B.z],b1=[...B.p[j],B.z];
+      T.push([...a0,...b0,...b1],[...a0,...b1,...a1]);
+    }
+  }
+  const cap=(r,up)=>{
+    const f=THREE.ShapeUtils.triangulateShape(r.p.map(q=>new THREE.Vector2(q[0],q[1])),[]);
+    for(const[i,j,k]of f){let t=[r.p[i],r.p[j],r.p[k]];if((area(t)>0)!==up)t=[t[0],t[2],t[1]];T.push(t.flatMap(q=>[q[0],q[1],r.z]))}
+  };
+  cap(R[0],false);cap(R[R.length-1],true);
+  return fix(T);
+}
+function arc(r,a0,a1,n){const P=[];for(let i=0;i<=n;i++){const a=a0+(a1-a0)*i/n;P.push([r*Math.cos(a),r*Math.sin(a)])}return P}
+/* sección de una patita: corona entre ri y ro, separada por ranuras de ancho 2h */
+function leg(ro,ri,h,legs,k){
+  let P;
+  if(legs==2){
+    const xo=Math.sqrt(ro*ro-h*h),a=Math.atan2(h,xo);P=arc(ro,a,PI-a,40);
+    if(ri>h+0.05){const xi=Math.sqrt(ri*ri-h*h),b=Math.atan2(h,xi);P=P.concat(arc(ri,PI-b,b,24))}
+  }else{
+    const xo=Math.sqrt(ro*ro-h*h);P=arc(ro,Math.atan2(h,xo),Math.atan2(xo,h),20);
+    if(ri>h*Math.SQRT2+0.05){const xi=Math.sqrt(ri*ri-h*h);P=P.concat(arc(ri,Math.atan2(xi,h),Math.atan2(h,xi),12))}else P.push([h,h]);
+  }
+  const r=k*2*PI/legs,c=Math.cos(r),s=Math.sin(r);
+  return P.map(([x,y])=>[x*c-y*s,x*s+y*c]);
+}
+const xf=(T,fn)=>fix(T.map(t=>{const o=[];for(let i=0;i<9;i+=3)o.push(...fn(t[i],t[i+1],t[i+2]));return o}));
+const mv=(T,dx,dy,dz)=>T.map(t=>t.map((v,i)=>v+(i%3==0?dx:i%3==1?dy:dz)));
+
+function model(){
+  const D=S.d,g=S.g,rs=(D-S.hol)/2,Rh=D/2+S.ala,warn=[];
+  let Hh,head;
+  if(S.cab=='plana'){
+    Hh=cl(0.8+0.05*D,1,1.8);const c=Math.min(0.4,Hh*0.4);
+    head=revolve([[0,0],[Rh-c,0],[Rh,c],[Rh,Hh],[0,Hh]]);
+  }else{
+    const e=0.6,dh=cl(0.12*Rh+0.4,0.8,2.5);Hh=e+dh;
+    const p=[[0,0]];for(let i=1;i<=18;i++){const f=i/18*PI/2;p.push([Rh*Math.sin(f),dh*(1-Math.cos(f))])}
+    p.push([Rh,Hh],[0,Hh]);head=revolve(p);
+  }
+  const parts=[head];let key=null,keyPrint=null,tip,det,kL=0,kT=0;
+  if(S.suj=='trabe'){
+    const b=cl(0.08*D,0.35,0.9),w=Math.max(2*b+0.5,1),h=w/2,legs=D>=8?4:2;
+    const tube=D>=6,t=cl(0.18*D+0.3,1.2,2.2),ri=tube?rs-t:0;
+    const s1=g+0.15,bt=(b+0.3)*1.43,rt=rs-0.3;tip=Hh+s1+0.35+bt;
+    const prof=[[Hh-0.3,rs],[Hh+s1,rs],[Hh+s1+0.08,rs+b],[Hh+s1+0.35,rs+b],[tip,rt]];
+    for(let k=0;k<legs;k++)parts.push(loft(prof.map(([z,ro])=>({z,p:leg(ro,ri,h,legs,k)}))));
+    det=`Vástago Ø ${f2(2*rs)} mm${tube?' hueco':''} · ${legs} patitas · labio de trabe ${f2(b)} mm por lado · ranura ${f2(w)} mm`;
+    const th=tube?Math.min(t,rs-h):rs-h;
+    if(D<4.5)warn.push('Agujero chico para trabe: las patitas quedan muy delgadas y se pueden quebrar. Mejor usa pasador.');
+    else if(th<1)warn.push('Patitas delgadas (menos de 1 mm). Imprime en PETG y prueba una antes de hacer varias.');
+  }else{
+    const ph=cl(0.28*D,1.2,2.4),pw=Math.min(cl(0.42*D,1.2,4.5),2*(rs-0.7));
+    const sTop=g-0.3,sBot=sTop+ph,sEnd=sBot+Math.max(1.6,0.25*D);tip=Hh+sEnd;
+    const ch=Math.min(0.5,rs*0.3);
+    parts.push(revolve([[0,Hh-0.3],[rs,Hh-0.3],[rs,Hh+sTop],[0,Hh+sTop]]));
+    parts.push(revolve([[0,Hh+sBot],[rs,Hh+sBot],[rs,tip-ch],[rs-ch,tip],[0,tip]]));
+    for(let k=0;k<2;k++)parts.push(loft([Hh+sTop-0.2,Hh+sBot+0.2].map(z=>({z,p:leg(rs,0,pw/2,2,k)}))));
+    kL=D+8;const wk=pw-0.25,tA=ph-0.7;kT=ph+0.1;
+    keyPrint=loft([0,wk].map(z=>({z,p:[[-kL/2,0],[kL/2,0],[kL/2,kT],[-kL/2,tA]]})));
+    key=xf(keyPrint,(x,y,z)=>[x,z-wk/2,Hh+g+y]);
+    det=`Vástago Ø ${f2(2*rs)} mm · ranura ${f2(pw)} × ${f2(ph)} mm · chaveta ${f1(kL)} × ${f2(wk)} mm, de ${f2(tA)} a ${f2(kT)} mm de grueso`;
+    if(rs-pw/2<0.75)warn.push('Con este diámetro las paredes junto a la ranura quedan finas. Imprime despacio y en PETG.');
+  }
+  if(S.ala<1)warn.push('Sombrilla menor de 1 mm: si el agujero quedó astillado puede que no lo tape.');
+  return{parts,key,keyPrint,Hh,Rh,tip,det,warn,kL,kT};
+}
+
+/* ---------- UI ---------- */
+$('chips').innerHTML=[3,4,5,6,8,10].map(v=>`<button data-v="${v}">${v}</button>`).join('');
+$('col').innerHTML=COLS.map(c=>`<button data-v="${c}" style="background:${c}" aria-label="Color ${c}"></button>`).join('');
+const segs=['g','cab','suj','vista','col'];
+function syncUI(){
+  $('d').value=S.d;$('ala').value=S.ala;$('hol').value=S.hol;$('n').value=S.n;
+  for(const id of segs)for(const b of $(id).children)b.setAttribute('aria-pressed',String(b.dataset.v==String(S[id])));
+}
+for(const id of segs)$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S[id]=id=='g'?+b.dataset.v:b.dataset.v;update()});
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.d=+b.dataset.v;update()});
+const num=(id,a,z)=>$(id).addEventListener('change',()=>{const v=parseFloat(String($(id).value).replace(',','.'));if(!isNaN(v))S[id]=cl(v,a,z);update()});
+num('d',3,30);num('ala',0.5,10);num('hol',0,1);num('n',1,50);
+$('n').addEventListener('change',()=>{S.n=Math.round(S.n)});
+
+let M;
+function info(){
+  const fig=[[`Ø ${f1(2*M.Rh)}`,'mm de cabeza'],[f1(M.Hh),'mm alto de cabeza'],[f1(M.tip),'mm largo total'],[f1(M.tip-M.Hh-S.g),'mm sobresale atrás']];
+  $('figs').innerHTML=fig.map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
+  $('det').textContent=M.det;
+  $('warn').innerHTML=M.warn.map(w=>`<p>${w}</p>`).join('');
+  const t=['Imprime con la cabeza sobre la cama, capa de 0.12 mm.'];
+  t.push(S.cab=='plana'?'Cabeza plana: no necesita soportes.':'Cabeza redonda: activa soportes tipo árbol solo debajo de la cúpula.');
+  if(S.suj=='trabe'){t.push('PETG recomendado: flexa sin quebrarse. En PLA las patitas se pueden rajar.');t.push('Se mete empujando desde el frente; para sacarlo aprieta las patitas por detrás y empuja.')}
+  else{t.push('Mete el tapón y por detrás pasa la chaveta por la ranura, lado delgado primero, hasta que apriete. También sirve un clip o alambre.');t.push('La chaveta viene en el mismo STL, una por tapón.')}
+  t.push('Haz una de prueba: si queda flojo baja la holgura 0.1; si no entra, súbela.');
+  $('tips').innerHTML=t.map(x=>`<li>${x}</li>`).join('');
+}
+
+/* ---------- vista 3D ---------- */
+let R3=null;
+function init3(){
+  if(!window.THREE){$('vnote').textContent='No se pudo cargar la vista 3D. Recarga la página para ver la pieza y descargar el STL.';return}
+  const host=$('view'),renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(2,devicePixelRatio));host.prepend(renderer.domElement);
+  const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(32,1,0.1,2000);cam.up.set(0,0,1);
+  scene.add(new THREE.HemisphereLight(0xffffff,0x667080,0.85));
+  const sun=new THREE.DirectionalLight(0xffffff,0.75);sun.position.set(40,-60,80);scene.add(sun);
+  const sun2=new THREE.DirectionalLight(0xffffff,0.35);sun2.position.set(-50,30,-40);scene.add(sun2);
+  const grp=new THREE.Group();scene.add(grp);
+  const ctl=THREE.OrbitControls?new THREE.OrbitControls(cam,renderer.domElement):null;
+  const draw=()=>renderer.render(scene,cam);
+  if(ctl){ctl.enableDamping=false;ctl.addEventListener('change',draw)}
+  const size=()=>{const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();draw()};
+  const ro=new ResizeObserver(size);ro.observe(host);
+  R3={scene,cam,grp,ctl,draw,size};
+}
+function geo(T){const a=new Float32Array(T.length*9);T.forEach((t,i)=>a.set(t,i*9));const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(a,3));g.computeVertexNormals();return g}
+function mesh(T,color,opa){return new THREE.Mesh(geo(T),new THREE.MeshStandardMaterial({color,roughness:0.55,metalness:0.05,transparent:opa<1,opacity:opa??1,side:THREE.DoubleSide}))}
+function panel(z0,dz,color,W,r){
+  const s=new THREE.Shape();s.moveTo(-W,0);s.lineTo(-r,0);s.absarc(0,0,r,PI,0,true);s.lineTo(W,0);s.lineTo(W,W);s.lineTo(-W,W);s.closePath();
+  const g=new THREE.ExtrudeGeometry(s,{depth:dz,bevelEnabled:false,curveSegments:48});g.translate(0,0,z0);
+  return new THREE.Mesh(g,new THREE.MeshStandardMaterial({color,roughness:0.6,metalness:color==0xc3c8ce?0.4:0,side:THREE.DoubleSide}));
+}
+let firstView=null;
+function render3(){
+  if(!R3)return;
+  const{grp,cam,ctl}=R3;
+  while(grp.children.length){const m=grp.children.pop();m.geometry.dispose();m.material.dispose()}
+  const col=new THREE.Color(S.col);
+  let span,tz;
+  if(S.vista=='montado'){
+    for(const p of M.parts)grp.add(mesh(p,col));
+    if(M.key)grp.add(mesh(M.key,0xf2a21b));
+    const W=M.Rh*1.6+5,r=S.d/2;
+    grp.add(panel(M.Hh,0.3,0x1f5fbf,W,r));
+    grp.add(panel(M.Hh+0.3,S.g-0.6,0x2a2d31,W,r));
+    grp.add(panel(M.Hh+S.g-0.3,0.3,0xc3c8ce,W,r));
+    span=Math.max(2*W,M.tip*2);tz=M.tip/2;
+  }else{
+    const n=S.n,cols=Math.ceil(Math.sqrt(n)),px=Math.max(2*M.Rh,M.kL)+3,py=2*M.Rh+(M.key?M.kT+3:0)+3;
+    const L=layout();for(const T of L)grp.add(mesh(T,col));
+    const bw=cols*px+6,bh=Math.ceil(n/cols)*py+6;
+    const bed=new THREE.Mesh(new THREE.PlaneGeometry(bw,bh),new THREE.MeshStandardMaterial({color:0x3a3f45,roughness:0.9}));bed.position.z=-0.02;grp.add(bed);
+    span=Math.max(bw,bh);tz=M.tip/3;
+  }
+  const key=S.vista+n3();
+  if(ctl&&firstView!==key){firstView=key;const d=span*1.9+10;ctl.target.set(0,0,tz);
+    cam.position.set(S.vista=='montado'?d*0.42:d*0.25,-d*0.8,S.vista=='montado'?d*0.38:d*0.7);ctl.update()}
+  R3.draw();
+}
+const n3=()=>S.vista=='imprimir'?S.n:'';
+function layout(){
+  const n=S.n,cols=Math.ceil(Math.sqrt(n)),rows=Math.ceil(n/cols),px=Math.max(2*M.Rh,M.kL)+3,py=2*M.Rh+(M.key?M.kT+3:0)+3,out=[];
+  for(let i=0;i<n;i++){
+    const ox=(i%cols-(cols-1)/2)*px,oy=-(Math.floor(i/cols)-(rows-1)/2)*py+(M.key?(M.kT+3)/2:0);
+    for(const p of M.parts)out.push(mv(p,ox,oy,0));
+    if(M.keyPrint)out.push(mv(M.keyPrint,ox,oy-M.Rh-3-M.kT,0));
+  }
+  return out;
+}
+function stl(T){
+  const n=T.length,buf=new ArrayBuffer(84+50*n),dv=new DataView(buf);dv.setUint32(80,n,true);let o=84;
+  for(const t of T){
+    const ux=t[3]-t[0],uy=t[4]-t[1],uz=t[5]-t[2],vx=t[6]-t[0],vy=t[7]-t[1],vz=t[8]-t[2];
+    let nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx;const l=Math.hypot(nx,ny,nz)||1;
+    const v=[nx/l,ny/l,nz/l,...t];for(let i=0;i<12;i++)dv.setFloat32(o+i*4,v[i],true);o+=50;
+  }
+  return buf;
+}
+
+let DL=null;
+if(window.claude&&claude.use)claude.use('downloads').then(x=>{DL=x}).catch(()=>{});
+$('dl').addEventListener('click',async()=>{
+  const msg=$('msg');
+  if(!window.THREE){msg.textContent='Falta cargar la librería 3D; recarga la página.';return}
+  const T=layout().flat(),buf=stl(T);
+  const name=`tapon ACM D${S.d} ${S.g}mm ${S.cab} ${S.suj} x${S.n}.stl`;
+  if(DL){
+    try{await DL.save({filename:name,data:new Blob([buf])});msg.textContent='Listo: '+name}
+    catch(e){msg.textContent=e&&e.code=='declined'?'Descarga cancelada.':'No se pudo descargar aquí ('+(e&&e.code||'error')+'). Abre la página en el navegador de la compu.'}
+  }else{
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([buf],{type:'model/stl'}));a.download=name;document.body.append(a);a.click();a.remove();
+    msg.textContent='Descargando '+name;
+  }
+});
+
+function update(){
+  save();syncUI();
+  if(!window.THREE){$('figs').innerHTML='';return}
+  M=model();info();render3();
+}
+init3();update();
+}
+</script>
+</body>
+</html>
